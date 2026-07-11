@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaticia &amp; Etienne — 24 juillet 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --beige: #ece5da;
+    --taupe: #a89a86;
+    --ink: #33302c;
+    --line: #ddd3c4;
+    --accent: #b08d6a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .placeholder {
+    color: var(--accent);
+    font-style: italic;
+    border-bottom: 1px dashed var(--accent);
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250,247,242,0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: clamp(14px, 3vw, 36px);
+    padding: 18px 12px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  nav a:hover { color: var(--accent); }
+
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--beige) 100%);
+  }
+  .hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.75rem;
+    color: var(--taupe);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.15;
+  }
+  .hero h1 span.amp {
+    display: block;
+    font-size: 0.5em;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .hero .date {
+    margin-top: 26px;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .hero .place {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: var(--taupe);
+  }
+  .countdown {
+    margin-top: 40px;
+    display: flex;
+    gap: clamp(14px, 4vw, 40px);
+  }
+  .countdown div { text-align: center; }
+  .countdown .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--accent);
+  }
+  .countdown .lbl {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+
+  section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 90px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-of-type { border-bottom: none; }
+  section .eyebrow {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.72rem;
+    color: var(--taupe);
+    margin-bottom: 14px;
+  }
+  section h2 {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    margin-bottom: 40px;
+  }
+  section > p.intro {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    color: var(--taupe);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .timeline .item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 20px;
+    align-items: baseline;
+  }
+  .timeline .time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    text-align: right;
+  }
+  .timeline .label { font-size: 1.02rem; }
+  .timeline .label small {
+    display: block;
+    color: var(--taupe);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .venue-box {
+    text-align: center;
+    background: var(--beige);
+    padding: 40px 30px;
+    border-radius: 4px;
+  }
+  .venue-box h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .venue-box p { color: var(--taupe); margin-bottom: 18px; }
+  .btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    transition: all 0.25s ease;
+  }
+  .btn:hover { background: var(--ink); color: var(--cream); }
+  .map-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  #appleMapsLink { display: none; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    padding: 28px;
+    text-align: center;
+  }
+  .card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .card p { font-size: 0.92rem; color: var(--taupe); margin-bottom: 14px; }
+  .card a { color: var(--accent); font-size: 0.85rem; }
+
+  form.rsvp {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  form.rsvp label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--taupe);
+    margin-bottom: 6px;
+    display: block;
+  }
+  form.rsvp input,
+  form.rsvp select,
+  form.rsvp textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  form.rsvp textarea { resize: vertical; min-height: 90px; }
+  form.rsvp button {
+    margin-top: 8px;
+    padding: 14px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  form.rsvp button:hover { background: var(--accent); }
+  .rsvp-note {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--taupe);
+    margin-top: 14px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 60px 24px 80px;
+    color: var(--taupe);
+    font-size: 0.85rem;
+  }
+  footer .amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .timeline .item { grid-template-columns: 70px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#programme">Programme</a>
+  <a href="#lieu">Lieu</a>
+  <a href="#hebergement">Hébergement</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#cadeaux">Cadeaux</a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Nous nous marions</div>
+  <h1>Leaticia<span class="amp">&amp;</span>Etienne</h1>
+  <div class="date">24 juillet 2027</div>
+  <div class="place">Domaine des Maillettes · Saint-Trinit, Vaucluse</div>
+
+  <div class="countdown" id="countdown">
+    <div><div class="num" id="cd-days">–</div><div class="lbl">Jours</div></div>
+    <div><div class="num" id="cd-hours">–</div><div class="lbl">Heures</div></div>
+    <div><div class="num" id="cd-min">–</div><div class="lbl">Minutes</div></div>
+    <div><div class="num" id="cd-sec">–</div><div class="lbl">Secondes</div></div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="eyebrow">Déroulé</div>
+  <h2>Le programme</h2>
+  <div class="timeline">
+    <div class="item">
+      <div class="time"><span class="placeholder">15h00</span></div>
+      <div class="label">Cérémonie<small>À compléter — cérémonie civile, religieuse ou laïque</small></div>
+    </div>
+    <div class="item">
+      <div class="time"><span class="placeholder">17h00</span></div>
+      <div class="label">Cocktail<small>À compléter — lieu du cocktail si différent</small></div>
+    </div>
+    <div class="item">
+      <div class="time"><span class="placeholder">20h00</span></div>
+      <div class="label">Dîner<small>À compléter</small></div>
+    </div>
+    <div class="item">
+      <div class="time"><span class="placeholder">23h00</span></div>
+      <div class="label">Soirée dansante<small>À compléter — heure de fin si connue</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="lieu">
+  <div class="eyebrow">La journée aura lieu au</div>
+  <h2>Domaine des Maillettes</h2>
+  <div class="venue-box">
+    <h3>Saint-Trinit, Vaucluse</h3>
+    <p class="placeholder">Adresse complète à compléter</p>
+    <div class="map-links">
+      <a class="btn" id="googleMapsLink" href="#" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+      <a class="btn" id="appleMapsLink" href="#" target="_blank" rel="noopener">Ouvrir dans Plans</a>
+    </div>
+  </div>
+</section>
+
+<section id="hebergement">
+  <div class="eyebrow">Où dormir</div>
+  <h2>Hébergement &amp; transport</h2>
+  <p class="intro">Quelques suggestions pour les invités venant de loin. Liste à affiner au fur et à mesure.</p>
+  <div class="cards">
+    <div class="card">
+      <h4 class="placeholder">Hôtel / gîte 1</h4>
+      <p>À compléter — nom, distance du domaine, tarif indicatif</p>
+      <a href="#" class="placeholder">Lien de réservation</a>
+    </div>
+    <div class="card">
+      <h4 class="placeholder">Hôtel / gîte 2</h4>
+      <p>À compléter</p>
+      <a href="#" class="placeholder">Lien de réservation</a>
+    </div>
+    <div class="card">
+      <h4>Navette</h4>
+      <p class="placeholder">À compléter — point de RDV, horaires, réservation nécessaire ou non</p>
+    </div>
+    <div class="card">
+      <h4>Parking</h4>
+      <p class="placeholder">À compléter — disponibilité sur place</p>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="eyebrow">Merci de répondre avant le <span class="placeholder">[date limite à définir]</span></div>
+  <h2>RSVP</h2>
+  <p class="intro">Confirmez votre présence en remplissant le formulaire ci-dessous. Il ouvrira votre messagerie pour nous envoyer votre réponse directement.</p>
+  <form class="rsvp" id="rsvpForm">
+    <div>
+      <label for="name">Nom &amp; prénom</label>
+      <input type="text" id="name" required>
+    </div>
+    <div>
+      <label for="guests">Nombre de personnes</label>
+      <input type="number" id="guests" min="1" value="1" required>
+    </div>
+    <div>
+      <label for="attending">Serez-vous présent(e) ?</label>
+      <select id="attending">
+        <option value="Oui, avec plaisir">Oui, avec plaisir</option>
+        <option value="Non, je ne pourrai pas venir">Non, je ne pourrai pas venir</option>
+      </select>
+    </div>
+    <div>
+      <label for="diet">Allergies / régime alimentaire</label>
+      <textarea id="diet" placeholder="Facultatif"></textarea>
+    </div>
+    <div>
+      <label for="message">Un petit mot pour les mariés</label>
+      <textarea id="message" placeholder="Facultatif"></textarea>
+    </div>
+    <button type="submit">Envoyer ma réponse</button>
+  </form>
+  <p class="rsvp-note">Le formulaire envoie un email à <span class="placeholder">[adresse à définir]</span>. Vous pouvez remplacer ce système par un vrai formulaire en ligne (Google Forms, Tally...) si vous préférez centraliser les réponses automatiquement.</p>
+</section>
+
+<section id="cadeaux">
+  <div class="eyebrow">Votre présence est le plus beau des cadeaux</div>
+  <h2>Liste &amp; cagnotte</h2>
+  <div class="venue-box">
+    <p class="placeholder">Lien vers la liste de mariage ou la cagnotte en ligne à compléter</p>
+    <a class="btn placeholder" href="#" style="border-color:var(--accent);">Voir la liste</a>
+  </div>
+</section>
+
+<footer>
+  <div class="amp">L &amp; E</div>
+  <p>Leaticia &amp; Etienne · 24 juillet 2027</p>
+  <p style="margin-top:8px;">Une question ? Écrivez-nous à <span class="placeholder">[email à compléter]</span></p>
+</footer>
+
+<script>
+  var weddingDate = new Date("2027-07-24T15:00:00");
+  function updateCountdown() {
+    var now = new Date();
+    var diff = weddingDate - now;
+    if (diff < 0) diff = 0;
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    var mins = Math.floor((diff / (1000 * 60)) % 60);
+    var secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = hours;
+    document.getElementById('cd-min').textContent = mins;
+    document.getElementById('cd-sec').textContent = secs;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Adresse du lieu — à ajuster si l'adresse complète est différente
+  var venueAddress = "Domaine des Maillettes, Saint-Trinit, Vaucluse, France";
+  var encodedAddress = encodeURIComponent(venueAddress);
+  document.getElementById('googleMapsLink').href = "https://www.google.com/maps/search/?api=1&query=" + encodedAddress;
+  document.getElementById('appleMapsLink').href = "https://maps.apple.com/?q=" + encodedAddress;
+
+  // Sur iOS, on propose aussi le lien vers Plans (Apple Maps) ; sur le web/Android, seul Google Maps s'affiche
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    document.getElementById('appleMapsLink').style.display = 'inline-block';
+  }
+
+  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value;
+    var guests = document.getElementById('guests').value;
+    var attending = document.getElementById('attending').value;
+    var diet = document.getElementById('diet').value;
+    var message = document.getElementById('message').value;
+    var subject = encodeURIComponent("RSVP Mariage — " + name);
+    var body = encodeURIComponent(
+      "Nom: " + name + "\n" +
+      "Nombre de personnes: " + guests + "\n" +
+      "Présence: " + attending + "\n" +
+      "Allergies / régime: " + diet + "\n" +
+      "Message: " + message
+    );
+    window.location.href = "mailto:REMPLACER-PAR-VOTRE-EMAIL@example.com?subject=" + subject + "&body=" + body;
+  });
+</script>
+
+</body>
+</html>
